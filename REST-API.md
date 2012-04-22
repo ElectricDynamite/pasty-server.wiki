@@ -7,8 +7,7 @@ General
 -------
 Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of two way:
 
-1.) Sending username & password
-Set HTTP Headers:
+1.) Sending username & password via HTTP Headers:
 X-Pasty-User & X-Pasty-Password
 
 2.) Calling /v1/user/token with X-Pasty-User & X-Pasty-Password HTTP Headers set. This will return a token that can be used instead of the credentials.
