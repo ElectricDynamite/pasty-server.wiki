@@ -59,17 +59,16 @@ To get information about a user:
 or   
 `GET /v1/user/by-id/{id}`  
 will return the user information:  
-`{   
+`{  
    "user": "yourusername",  
    "uid": "youruserid"  
 }`  
 
-To update a user (password only):
-`PUT /v1/user/{id}`
-{id} being the users id (returned when requesting a token).
-sending the new password as JSON HTTP body:
-`{ "newPassword": "yournewpassword" }`
+To update a user (password only):  
+`PUT /v1/user/{id}`  
+{id} being the users id (returned when requesting a token). Send the new password as JSON HTTP body:  
+`{ "newPassword": "yournewpassword" }`  
 
-To delete a user:
-`DELETE /v1/user/{id}`
-{id} being the users id (returned when requesting a token).
+To delete a user:  
+`DELETE /v1/user/{id}`  
+{id} being the users id (returned when requesting a token).  
