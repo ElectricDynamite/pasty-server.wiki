@@ -15,28 +15,28 @@ X-Pasty-User & X-Pasty-Password (Note: It is possible that this will change to H
 
 Clipboard
 ---------
-The Clipboard consists as a collection of Items. It can be accessed using HTTP GET on
-`GET /v1/clipboard/list`
-optionally you can specify a format using the file extension. Currently only JSON is supported:
-`GET /v1/clipboard/list.json`
+The Clipboard consists as a collection of Items. It can be accessed using HTTP GET on  
+`GET /v1/clipboard/list`  
+optionally you can specify a format using the file extension. Currently only JSON is supported:  
+`GET /v1/clipboard/list.json`  
 In time, at least XML will also be offered.
 
 Items
 -----
 Items can be accessed as a subcategory of the Clipboard.
 
-To get an Item:
-`GET /v1/clipboard/item/{id}`
+To get an Item:  
+`GET /v1/clipboard/item/{id}`  
 {id} being the Object Id of the Item (Obtained by getting the Clipboard)
 
-To create a new Item:
-`POST /v1/clipboard/item/`
-You need to supply the Item content using a HTTP body with JSON:
-`{ "item": "thestringtoadd" }`
+To create a new Item:  
+`POST /v1/clipboard/item/`  
+You need to supply the Item content using a HTTP body with JSON:  
+`{ "item": "thestringtoadd" }`  
 
-To delete an Item:
-`DELETE /v1/clipboard/item/{id}`
-{id} being the Object Id of the Item (Obtained by getting the Clipboard)
+To delete an Item:  
+`DELETE /v1/clipboard/item/{id}`  
+{id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 
 Users
 -----
@@ -45,24 +45,24 @@ Creating users is currently only allowed for certain clients, to enforce accepta
 
 __All writing user related actions need to be authenticated using the username & password method. A token will not be enough here__
 
-Requesting a Token to replace the users credentials:
-`GET /v1/user/token`
-This will also return some information about the user.
+Requesting a Token to replace the users credentials:  
+`GET /v1/user/token`  
+This will also return some information about the user.  
 
-To create a new user:
-`POST /v1/user/create/`
-sending username and password as JSON HTTP body:
-`{ "user": "yourusername", "password": "yourpassword" }`
+To create a new user:  
+`POST /v1/user/create/`  
+sending username and password as JSON HTTP body:  
+`{ "user": "yourusername", "password": "yourpassword" }`  
 
-To get information about a user:
-`GET /v1/user/by-name/{name}` 
-or 
-`GET /v1/user/by-id/{id}` 
-will return the user information:
-`{ 
-   "user": "yourusername",
-   "uid": "youruserid"
-}`
+To get information about a user:  
+`GET /v1/user/by-name/{name}`   
+or   
+`GET /v1/user/by-id/{id}`  
+will return the user information:  
+`{   
+   "user": "yourusername",  
+   "uid": "youruserid"  
+}`  
 
 To update a user (password only):
 `PUT /v1/user/{id}`
