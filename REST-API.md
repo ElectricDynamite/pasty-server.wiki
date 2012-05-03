@@ -43,7 +43,7 @@ Users
 
 Creating users is currently only allowed for certain clients, to enforce acceptance of ToS and Privacy Policy. Once I figured out how to solve this problem, it __might__ become public. Updating and deleting users is allowed.
 
-__All user related actions need to be authenticated using the username & password method. A token will not be enough here__
+__All writing user related actions need to be authenticated using the username & password method. A token will not be enough here__
 
 Requesting a Token to replace the users credentials:
 `GET /v1/user/token`
@@ -53,6 +53,16 @@ To create a new user:
 `POST /v1/user/create/`
 sending username and password as JSON HTTP body:
 `{ "user": "yourusername", "password": "yourpassword" }`
+
+To get information about a user:
+`GET /v1/user/by-name/{name}` 
+or 
+`GET /v1/user/by-id/{id}` 
+will return the user information:
+`{ 
+   "user": "yourusername",
+   "uid": "youruserid"
+}`
 
 To update a user (password only):
 `PUT /v1/user/{id}`
