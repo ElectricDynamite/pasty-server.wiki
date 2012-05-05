@@ -25,7 +25,19 @@ optionally you can specify a format using the file extension. Currently only JSO
 In time, at least XML will also be offered.
 
 Sample output:  
-`"success":true,"items":[{"item":"sdsfd","_id":"4fa4ee1b7cdd42230e000003"},{"item":"asdasd","_id":"4fa4ee197cdd42230e000002"},{"item":"1","_id":"4f927e924bf6e71b170001f0"},{"item":"2","_id":"4f927e914bf6e71b170001ed"},{"item":"3","_id":"4f927e914bf6e71b170001ec"},{"item":"4","_id":"4f927e914bf6e71b170001ea"}]}`
+```
+{
+  "success":true,
+  "items":[
+     {"item":"sdsfd","_id":"4fa4ee1b7cdd42230e000003"},
+     {"item":"asdasd","_id":"4fa4ee197cdd42230e000002"},
+     {"item":"1","_id":"4f927e924bf6e71b170001f0"},
+     {"item":"2","_id":"4f927e914bf6e71b170001ed"},
+     {"item":"3","_id":"4f927e914bf6e71b170001ec"},
+     {"item":"4","_id":"4f927e914bf6e71b170001ea"}
+  ]
+}
+```
 
 ###Items
 Items can be accessed as a subcategory of the Clipboard.
@@ -35,7 +47,13 @@ To get an Item:
 {id} being the Object Id of the Item (Obtained by getting the Clipboard)
 
 Sample output:  
-`{"success":true,"item":{"item":"ä","_id":"4f927e914bf6e71b170001ea"}}`
+```
+{
+  "success":true,
+  "item":
+     {"item":"ä","_id":"4f927e914bf6e71b170001ea"}
+}
+```
 
 To create a new Item:  
 `POST /v1/clipboard/item/`  
@@ -62,7 +80,18 @@ Requesting a Token to replace the users credentials:
 This will also return some information about the user.  
 
 Sample output:  
-`{"success":true,"tokeninfo":{"token":"b229454a89ab6366cee93ad9838d8412bf54aa057de48c2cfb8be88c8051ae3160e8f802db2530d865e5f3972dad754db423ea3892458b32513f73564026f800","user":"phiges","uid":"4f8db5bc2305893a0e000001","expires":1336254017135}}`
+```
+{
+  "success":true,
+  "tokeninfo":
+  {
+     "token":"b229454a89ab6366cee93ad9838d8412bf54aa057de48c2cfb8be88c8051ae3160e8f802db2530d865e5f3972dad754db423ea3892458b32513f73564026f800",
+     "user":"test",
+     "uid":"4f8dasgc2305893a0e000001",
+     "expires":1336254017135
+  }
+}
+```
 
 To create a new user:  
 `POST /v1/user/create/`  
@@ -70,7 +99,16 @@ sending username and password as JSON HTTP body:
 `{ "user": "yourusername", "password": "yourpassword" }`  
 
 Sample output:  
-`{"success":false,"error":{"code":401,"message":"API key is invalid"}}`
+```
+{
+  "success":false,
+  "error":
+  {
+    "code":401,
+    "message":"API key is invalid"
+   }
+}
+```
 
 To update a user (password only):  
 `PUT /v1/user/{id}`  
