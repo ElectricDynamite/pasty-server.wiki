@@ -6,6 +6,7 @@ The Pasty server offers a REST API that will be stable for each release. API cha
 ***
 
 ## Version 1
+State: **stable, current**
 API version 1. Current stable version, however, full of flaws and with a bad design. Version 2 will follow very quickly.
 
 ### General
