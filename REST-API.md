@@ -1,10 +1,11 @@
 REST API
 ========
 
-The Pasty server offers a REST API that will be stable for each release. As of writing (April 2012), no version has been released, hence this is only what *most likely* will become the API version 1.
+The Pasty server offers a REST API that will be stable for each release.  
 
-General
--------
+## Version 1
+
+### General
 Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of two way:
 
 1.) Sending username & password via HTTP Headers:  
@@ -13,16 +14,14 @@ X-Pasty-User & X-Pasty-Password (Note: It is possible that this will change to H
 2.) Calling /v1/user/token with X-Pasty-User & X-Pasty-Password HTTP Headers set. This will return a token that can be used instead of the credentials.
 
 
-Clipboard
----------
+### Clipboard
 The Clipboard consists as a collection of Items. It can be accessed using HTTP GET on  
 `GET /v1/clipboard/list`  
 optionally you can specify a format using the file extension. Currently only JSON is supported:  
 `GET /v1/clipboard/list.json`  
 In time, at least XML will also be offered.
 
-Items
------
+###Items
 Items can be accessed as a subcategory of the Clipboard.
 
 To get an Item:  
@@ -38,9 +37,7 @@ To delete an Item:
 `DELETE /v1/clipboard/item/{id}`  
 {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 
-Users
------
-
+### Users
 Creating users is currently only allowed for certain clients, to enforce acceptance of ToS and Privacy Policy. Once I figured out how to solve this problem, it __might__ become public. Updating and deleting users is allowed.
 
 __All writing user related actions need to be authenticated using the username & password method. A token will not be enough here__
