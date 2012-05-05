@@ -1,9 +1,12 @@
-REST API
-========
+# REST API
 
-The Pasty server offers a REST API that will be stable for each release.  
+The Pasty server offers a REST API that will be stable for each release. API changes will be implemented with a new URL-prefix. This means, that once an API version is marked stable, it won't change. However, the API version may be removed from production, when it is obsolete. There will always be enough time to migrate an app to newer API versions, before an old API version vanishes. 
+
+
+***
 
 ## Version 1
+API version 1. Current stable version, however, full of flaws and with a bad design. Version 2 will follow very quickly.
 
 ### General
 Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of two way:
@@ -21,6 +24,9 @@ optionally you can specify a format using the file extension. Currently only JSO
 `GET /v1/clipboard/list.json`  
 In time, at least XML will also be offered.
 
+Sample output:  
+`"success":true,"items":[{"item":"sdsfd","_id":"4fa4ee1b7cdd42230e000003"},{"item":"asdasd","_id":"4fa4ee197cdd42230e000002"},{"item":"1","_id":"4f927e924bf6e71b170001f0"},{"item":"2","_id":"4f927e914bf6e71b170001ed"},{"item":"3","_id":"4f927e914bf6e71b170001ec"},{"item":"4","_id":"4f927e914bf6e71b170001ea"}]}`
+
 ###Items
 Items can be accessed as a subcategory of the Clipboard.
 
@@ -28,14 +34,23 @@ To get an Item:
 `GET /v1/clipboard/item/{id}`  
 {id} being the Object Id of the Item (Obtained by getting the Clipboard)
 
+Sample output:  
+`{"success":true,"item":{"item":"ä","_id":"4f927e914bf6e71b170001ea"}}`
+
 To create a new Item:  
 `POST /v1/clipboard/item/`  
 You need to supply the Item content using a HTTP body with JSON:  
 `{ "item": "thestringtoadd" }`  
 
+Sample output:  
+`{"success":true}`
+
 To delete an Item:  
 `DELETE /v1/clipboard/item/{id}`  
 {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
+
+Sample output:  
+`{"success":true}`
 
 ### Users
 Creating users is currently only allowed for certain clients, to enforce acceptance of ToS and Privacy Policy. Once I figured out how to solve this problem, it __might__ become public. Updating and deleting users is allowed.
@@ -46,26 +61,28 @@ Requesting a Token to replace the users credentials:
 `GET /v1/user/token`  
 This will also return some information about the user.  
 
+Sample output:  
+`{"success":true,"tokeninfo":{"token":"b229454a89ab6366cee93ad9838d8412bf54aa057de48c2cfb8be88c8051ae3160e8f802db2530d865e5f3972dad754db423ea3892458b32513f73564026f800","user":"phiges","uid":"4f8db5bc2305893a0e000001","expires":1336254017135}}`
+
 To create a new user:  
 `POST /v1/user/create/`  
 sending username and password as JSON HTTP body:  
 `{ "user": "yourusername", "password": "yourpassword" }`  
 
-To get information about a user:  
-`GET /v1/user/by-name/{name}`   
-or   
-`GET /v1/user/by-id/{id}`  
-will return the user information:  
-`{  
-   "user": "yourusername",  
-   "uid": "youruserid"  
-}`  
+Sample output:  
+`{"success":false,"error":{"code":401,"message":"API key is invalid"}}`
 
 To update a user (password only):  
 `PUT /v1/user/{id}`  
 {id} being the users id (returned when requesting a token). Send the new password as JSON HTTP body:  
 `{ "newPassword": "yournewpassword" }`  
 
+Sample output:  
+`{"success":true}`
+
 To delete a user:  
 `DELETE /v1/user/{id}`  
 {id} being the users id (returned when requesting a token).  
+
+Sample output:  
+`{"success":true}`
