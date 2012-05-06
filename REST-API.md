@@ -7,6 +7,7 @@ The Pasty server offers a REST API that will be stable for each release. API cha
 **Host:** api.pastyapp.org  
 **SSL-Port:** 4444  
 **NON-SSL-Port:** 8080  
+*You are* **always** *encouraged to use SSL. However the certificate used is signed with an intermediate ca cert, that not all clients will accept*  
 Note: This is also likely to change with API version 2.  
 If you are hesitant about updating your app when this changes, please wait for API version 2, which will be released soon.
 
@@ -17,14 +18,14 @@ State: **stable, current**
 API version 1. Current stable version, however, full of flaws and with a bad design. Version 2 will follow very quickly.
 
 ### General
-Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of two way:
+Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of two ways:
 
 1.) Sending username & password via HTTP Headers:  
 `X-Pasty-User`  
 `X-Pasty-Password`  
-(Note: It is possible that this will change to HTTP Basic/Digest Auth with API version 2)
+(Note: This is likely to change to HTTP Basic/Digest Auth with API version 2)
 
-2.) Calling /v1/user/token with `X-Pasty-User` & `X-Pasty-Password` HTTP Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header.
+2.) Calling /v1/user/token with `X-Pasty-User` & `X-Pasty-Password` HTTP Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of `X-Pasty-User` and `X-Pasty-Password`.
 
 
 ### Clipboard
