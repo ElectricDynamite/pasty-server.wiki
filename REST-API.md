@@ -2,6 +2,11 @@
 
 The Pasty server offers a REST API that will be stable for each release. API changes will be implemented with a new URL-prefix. This means, that once an API version is marked stable, it won't change. However, the API version may be removed from production, when it is obsolete. There will always be enough time to migrate an app to newer API versions, before an old API version vanishes. 
 
+## API Server
+
+**Host:** pastyapp.org  
+**SSL-Port:** 4444
+**NON-SSL-Port:** 8080
 
 ***
 
