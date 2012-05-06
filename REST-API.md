@@ -24,7 +24,7 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 `X-Pasty-Password`  
 (Note: It is possible that this will change to HTTP Basic/Digest Auth somewhat in the future)
 
-2.) Calling /v1/user/token with `X-Pasty-User` & `X-Pasty-Password` HTTP Headers set. This will return a token that can be used instead of the credentials.
+2.) Calling /v1/user/token with `X-Pasty-User` & `X-Pasty-Password` HTTP Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header.
 
 
 ### Clipboard
