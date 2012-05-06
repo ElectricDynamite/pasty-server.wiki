@@ -28,7 +28,7 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 
 
 ### Clipboard
-The Clipboard consists as a collection of Items. It can be accessed using HTTP GET on  
+The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
 `GET /v1/clipboard/list`  
 optionally you can specify a format using the file extension. Currently only JSON is supported:  
 `GET /v1/clipboard/list.json`  
