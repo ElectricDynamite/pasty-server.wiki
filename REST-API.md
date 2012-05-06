@@ -82,9 +82,10 @@ Sample output:
 `{"success":true}`
 
 ### Users
-Creating users is currently only allowed for certain clients, to enforce acceptance of ToS and Privacy Policy. Once I figured out how to solve this problem, it __might__ become public. Updating and deleting users is allowed.
+Creating users is currently only allowed for certain clients, to enforce acceptance of ToS and Privacy Policy. Once I figured out how to solve this problem, it __might__ become public.  
+However, updating and deleting users is allowed under the limitations and conditions below.
 
-__All writing user related actions need to be authenticated using the username & password method. A token will not be enough here__
+__All writing user related actions need to be authenticated using the username & password method. A token will not be enough here.__
 
 Requesting a Token to replace the users credentials:  
 `GET /v1/user/token`  
