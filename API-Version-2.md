@@ -60,4 +60,26 @@ The following fields are part of the Error Response, which is a JSON object:
 
 ***
 
-##Clipboard
+## Clipboard
+The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on
+GET /v2/clipboard/list
+optionally you can specify a format using the file extension. Currently only JSON is supported:
+GET /v1/clipboard/list.json
+In time, at least XML will also be offered. If you do not specify a format, you will receive JSON.
+
+**Parameters:** None
+
+Sample output:
+{
+  "code":200,
+  "payload": {
+    "items": [
+      {"item":"sdsfd","_id":"4fa4ee1b7cdd42230e000003"},
+      {"item":"asdasd","_id":"4fa4ee197cdd42230e000002"},
+      {"item":"1","_id":"4f927e924bf6e71b170001f0"},
+      {"item":"2","_id":"4f927e914bf6e71b170001ed"},
+      {"item":"3","_id":"4f927e914bf6e71b170001ec"},
+      {"item":"4","_id":"4f927e914bf6e71b170001ea"}
+    ]  
+  }
+}
