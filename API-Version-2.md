@@ -87,8 +87,8 @@ The Clipboard consists of a collection of Items. It can be accessed using HTTP G
 ##Items
 Items can be accessed as a subcategory of the Clipboard.
 
-### Get an Item:  
-**URL:** `GET /v1/clipboard/item/{id}`  
+### Get an Item
+**URL:** `GET /v2/clipboard/item/{id}`  
 **Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 **Sample output:**  
 ```
@@ -103,15 +103,15 @@ Items can be accessed as a subcategory of the Clipboard.
 **Possible Error Codes:**  
 ...  
 
-###Creating a new Item:
-**URL** `POST /v1/clipboard/item/`  
+###Creating a new Item
+**URL** `POST /v2/clipboard/item/`  
 **Parameters:** You need to supply the Item content using a HTTP body with JSON: `{ "item": "thestringtoadd" }`  
 **Sample output:** `{ "code": 200 }`
 **Possible Error Codes:**  
 ...  
 
-###Deleting an Item:**  
-**URL:** `DELETE /v1/clipboard/item/{id}`  
+###Deleting an Item
+**URL:** `DELETE /v2/clipboard/item/{id}`  
 **Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 **Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
