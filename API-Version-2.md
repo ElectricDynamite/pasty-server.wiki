@@ -24,10 +24,10 @@ The API server will generally reply a JSON object with the following fields:
 **Content-Type:** Object  
 **Description:** If an error occurs, the Pasty server will add an Object called "error" to the response. This Object will contain informations regardings the error that occured. For details see the "Error Response" section.
 
-*Field-Key:* payload  
-*Optional:* Yes  
-*Content:* A JSON object containing the actual payload, if you requested data from the server.  
-*Content-Type:* Object  
-*Description:* Any response can containt a payload object, that will contain the actual data you requested from the server. See "Payload Response" for details.
+**Field-Key:** payload  
+**Optional:** Yes  
+**Content:** A JSON object containing the actual payload, if you requested data from the server.  
+**Content-Type:** Object  
+**Description:** Any response can containt a payload object, that will contain the actual data you requested from the server. See "Payload Response" for details.
 
 
