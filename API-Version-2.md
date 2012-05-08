@@ -1,6 +1,6 @@
 # REST API Version 2
 State: **planning, next**  
-API version 2. Currently only design ideas and possibilities. Do **not** Design your application based on this. This is not privded by pasty-server
+API version 2. Currently only design ideas and possibilities. Do **not** design your application based on this. This is not provided by pasty-server
 
 ## General
 Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of two ways:
