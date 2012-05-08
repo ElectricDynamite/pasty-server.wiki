@@ -29,12 +29,12 @@ The API server will generally reply a JSON object with the following fields:
 **Content:** A JSON object containing information about the error that occured.  
 **Content-Type:** Object  
 **Description:** If an error occurs, the Pasty server will add an Object called "error" to the response. This Object will contain informations regardings the error that occured. For details see the "Error Response" section.
+***
 
 ### Payload Response
 A Payload Response is, when the Pasty server sends data to the client, usually because the client requested data from the server. This means, that Payload Responses are a usual case, when requesting via `HTTP GET`. The Payload Response is an JSON object.
 
 What fields or objects can be part of an Payload Response is different for each request and hence documented in the request section.
-
 
 ### Error Response
 An Error Response happens when something about the request did not work, whether this error took place on server side or client side. Please note that not all errors that can occur will lead to an Error Response. For example a server crash or a network problem will most likely result in a time-out.
@@ -58,6 +58,7 @@ The following fields are part of the Error Response, which is a JSON object:
 **Content:** If availabe, a default error message for the error that occured. Currently in english only.  
 **Content-Type:** String  
 **Description:** Provides a default error message. You are encouraged to overwrite this message with a localized version.
+***
 
 ## Clipboard
 The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
