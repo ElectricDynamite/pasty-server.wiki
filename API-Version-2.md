@@ -40,9 +40,22 @@ What fields or objects can be part of an Payload Response is different for each 
 An Error Response happens when something about the request did not work, whether this error took place on server side or client side. Please note that not all errors that can occur will lead to an Error Response. For example a server crash or a network problem will most likely result in a time-out.
 
 The following fields are part of the Error Response, which is a JSON object:  
-**Field-Key:** code  
+**Field-Key:** code_http  
 **Optional:** No  
 **Content:** HTTP Status Code that represents the error that happened.  
 **Content-Type:** Int  
-**Description:** For example 401 indicates that authentication was not successful, 500 would indicate a problem on the server, 400 a problem in your request (like wrong parameters). This is just a broad
+**Description:** For example 401 indicates that authentication was not successful, 500 would indicate a problem on the server, 400 a problem in your request (like wrong parameters). This is just a broad general HTTP Status Error-Code. More specific error codes can be found in the code_pasty field.
 
+**Field-Key:** code_pasty  
+**Optional:** Yes  
+**Content:** If availabe, a more detailed error code as the HTTP Status Code.  
+**Content-Type:** Int  
+**Description:** This helps when deciding, what error message to represent your user. For example, HTTP Status Code 401 could mean that the provided username / password were wrong, or that a token is expired.  
+
+**Field-Key:** message  
+**Optional:** Yes  
+**Content:** If availabe, a default error message for the error that occured. Currently in english only.  
+**Content-Type:** String  
+**Description:** Provides a default error message. You are encouraged to overwrite this message with a localized version.
+
+  
