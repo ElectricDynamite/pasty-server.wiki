@@ -58,4 +58,6 @@ The following fields are part of the Error Response, which is a JSON object:
 **Content-Type:** String  
 **Description:** Provides a default error message. You are encouraged to overwrite this message with a localized version.
 
-  
+***
+
+##Clipboard
