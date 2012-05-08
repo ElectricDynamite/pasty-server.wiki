@@ -142,6 +142,13 @@ Sample output:
 **Possible Error Codes:**  
 ...  
 
+###Getting user information
+**URL:** `GET /v2/user/{id}`  
+**Parameters:** {id} being the users id.
+**Sample output:** `{ "code": 200 }`  
+**Possible Error Codes:**  
+...  
+
 ###Creating a new user
 **URL:** `POST /v2/user/create/`  
 **Parameters:** API Key that allows to add users. Currently not public. Calling this will hopefully always result in a 401 error.  
@@ -158,6 +165,8 @@ If you have one, you need to send username and password as JSON HTTP body:
    }
 }
 ```
+**Possible Error Codes:**  
+...  
 
 ###Updating a user password
 **URL:** `PUT /v2/user/{id}`  
@@ -166,9 +175,13 @@ If you have one, you need to send username and password as JSON HTTP body:
 * Send the new password as JSON HTTP body:  
 `{ "newPassword": "yournewpassword" }`  
 **Sample output:** `{ "code": 200 }`  
+**Possible Error Codes:**  
+...  
 
 ###Deleting a user
 **URL:** `DELETE /v1/user/{id}`  
 **Parameters:** {id} being the users id.  
 **Sample output:** `{ "code": 200 }`
+**Possible Error Codes:**  
+...  
 
