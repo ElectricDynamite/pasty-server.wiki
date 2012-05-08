@@ -106,7 +106,7 @@ Items can be accessed as a subcategory of the Clipboard.
 ###Creating a new Item
 **URL** `POST /v2/clipboard/item/`  
 **Parameters:** You need to supply the Item content using a HTTP body with JSON: `{ "item": "thestringtoadd" }`  
-**Sample output:** `{ "code": 200 }`
+**Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
 ...  
 
@@ -125,8 +125,8 @@ __All writing user related actions need to be authenticated using the HTTP Diges
 
 ###Requesting a Token to replace the users credentials
 **URL:** `GET /v2/user/token`  
-**Parameters:** Necessarily username and password via HTTP Digest Auth
-Sample output:  
+**Parameters:** Necessarily username and password via HTTP Digest Auth  
+**Sample output:**  
 ```
 {
   "code": 200,
@@ -144,7 +144,7 @@ Sample output:
 
 ###Getting user information
 **URL:** `GET /v2/user/{id}`  
-**Parameters:** {id} being the users id.
+**Parameters:** {id} being the users id.  
 **Sample output:**  
 ```
 {
@@ -154,7 +154,7 @@ Sample output:
     "uid": 4f8dasgc2305893a0e000001
   }
 }
-``` 
+```
 **Possible Error Codes:**  
 ...  
 
@@ -183,6 +183,7 @@ If you have one, you need to send username and password as JSON HTTP body:
 * {id} being the users id.
 * Send the new password as JSON HTTP body:  
 `{ "newPassword": "yournewpassword" }`  
+
 **Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
 ...  
@@ -190,7 +191,7 @@ If you have one, you need to send username and password as JSON HTTP body:
 ###Deleting a user
 **URL:** `DELETE /v1/user/{id}`  
 **Parameters:** {id} being the users id.  
-**Sample output:** `{ "code": 200 }`
+**Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
 ...  
 
