@@ -63,8 +63,8 @@ The following fields are part of the Error Response, which is a JSON object:
 ## Clipboard
 The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
 
-**URL**: `/v2/clipboard/list.{format}`
-**Parameters:** {format} being the output format you want. Currently only JSON (.json) is supported. In time, at least XML will also be offered. If you do not specify a format, you will receive JSON.
+**URL**: `/v2/clipboard/list.{format}`  
+**Parameters:** {format} being the output format you want. Currently only JSON (.json) is supported. In time, at least XML will also be offered. If you do not specify a format, you will receive JSON.  
 **Sample output:**
 ```
 {
