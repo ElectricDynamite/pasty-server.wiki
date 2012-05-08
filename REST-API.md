@@ -136,3 +136,17 @@ Sample output:
 
 Sample output:  
 `{"success":true}`
+
+## Version 2
+State: **planning, next**  
+API version 2. Currently only design ideas and possibilities. Do **not** Design your application based on this. This is not privded by pasty-server
+
+### General
+Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of two ways:
+
+1.) HTTP Digest Auth Headers
+
+2.) Calling /v1/user/token with HTTP Digest Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Digest Auth.
+
+**General Response Format**  
+The API server will generally reply in the following message format:  
