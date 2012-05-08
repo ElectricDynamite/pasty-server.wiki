@@ -12,3 +12,8 @@ The Pasty server offers a REST API that will be stable for each release. API cha
 If you are hesitant about updating your app when this changes, please wait for API version 2, which will be released soon.
 
 ***
+## API Version 1
+State: stable, current
+API version 1. Current stable version, however, full of flaws and with a bad design. Version 2 will follow very quickly.
+
+See [API Version 1 Documentation](API-Version-1)
