@@ -53,7 +53,7 @@ Sample output:
 ###Items
 Items can be accessed as a subcategory of the Clipboard.
 
-To get an Item:  
+**To get an Item:**  
 `GET /v1/clipboard/item/{id}`  
 {id} being the Object Id of the Item (Obtained by getting the Clipboard)
 
@@ -66,7 +66,7 @@ Sample output:
 }
 ```
 
-To create a new Item:  
+**To create a new Item:**  
 `POST /v1/clipboard/item/`  
 You need to supply the Item content using a HTTP body with JSON:  
 `{ "item": "thestringtoadd" }`  
@@ -74,7 +74,7 @@ You need to supply the Item content using a HTTP body with JSON:
 Sample output:  
 `{"success":true}`
 
-To delete an Item:  
+**To delete an Item:**  
 `DELETE /v1/clipboard/item/{id}`  
 {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 
@@ -87,7 +87,7 @@ However, updating and deleting users is allowed under the limitations and condit
 
 __All writing user related actions need to be authenticated using the username & password method. A token will not be enough here.__
 
-Requesting a Token to replace the users credentials:  
+**Requesting a Token to replace the users credentials:**  
 `GET /v1/user/token`  
 This will also return some information about the user.  
 
@@ -105,7 +105,7 @@ Sample output:
 }
 ```
 
-To create a new user:  
+**To create a new user:**  
 `POST /v1/user/create/`  
 sending username and password as JSON HTTP body:  
 `{ "user": "yourusername", "password": "yourpassword" }`  
@@ -122,7 +122,7 @@ Sample output:
 }
 ```
 
-To update a user (password only):  
+**To update a user (password only):**  
 `PUT /v1/user/{id}`  
 {id} being the users id (returned when requesting a token). Send the new password as JSON HTTP body:  
 `{ "newPassword": "yournewpassword" }`  
@@ -130,7 +130,7 @@ To update a user (password only):
 Sample output:  
 `{"success":true}`
 
-To delete a user:  
+**To delete a user:**  
 `DELETE /v1/user/{id}`  
 {id} being the users id (returned when requesting a token).  
 
