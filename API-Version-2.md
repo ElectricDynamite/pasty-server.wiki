@@ -153,7 +153,8 @@ Sample output:
     "user": "username",
     "uid": 4f8dasgc2305893a0e000001
   }
-}`  
+}
+``` 
 **Possible Error Codes:**  
 ...  
 
