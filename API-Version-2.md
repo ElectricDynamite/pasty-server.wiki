@@ -145,7 +145,15 @@ Sample output:
 ###Getting user information
 **URL:** `GET /v2/user/{id}`  
 **Parameters:** {id} being the users id.
-**Sample output:** `{ "code": 200 }`  
+**Sample output:**  
+```
+{
+  "code": 200,
+  "payload": {
+    "user": "username",
+    "uid": 4f8dasgc2305893a0e000001
+  }
+}`  
 **Possible Error Codes:**  
 ...  
 
