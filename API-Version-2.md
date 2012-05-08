@@ -62,13 +62,9 @@ The following fields are part of the Error Response, which is a JSON object:
 
 ## Clipboard
 The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
-`GET /v2/clipboard/list`
-optionally you can specify a format using the file extension. Currently only JSON is supported:  
-`GET /v2/clipboard/list.json`
-In time, at least XML will also be offered. If you do not specify a format, you will receive JSON.
 
-**Parameters:** None
-
+**URL**: `/v2/clipboard/list.{format}`
+**Parameters:** {format} being the output format you want. Currently only JSON (.json) is supported. In time, at least XML will also be offered. If you do not specify a format, you will receive JSON.
 **Sample output:**
 ```
 {
@@ -85,7 +81,39 @@ In time, at least XML will also be offered. If you do not specify a format, you 
   }
 }
 ```
+**Possible Error Codes:**  
+...  
 
-**Returnable Error Codes:**  
+##Items
+Items can be accessed as a subcategory of the Clipboard.
+
+### Get an Item:  
+**URL:** `GET /v1/clipboard/item/{id}`  
+**Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
+**Sample output:**  
+```
+{
+  "code": 200,
+  "payload": {
+    "item": "http://www.reddit.com/",
+    "_id": "4f927e914bf6e71b170001ea"
+   }
+}
+```
+**Possible Error Codes:**  
+...  
+
+###Creating a new Item:
+**URL** `POST /v1/clipboard/item/`  
+**Parameters:** You need to supply the Item content using a HTTP body with JSON: `{ "item": "thestringtoadd" }`  
+**Sample output:** `{ "code": 200 }`
+**Possible Error Codes:**  
+...  
+
+###Deleting an Item:**  
+**URL:** `DELETE /v1/clipboard/item/{id}`  
+**Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
+**Sample output:** `{ "code": 200 }`  
+**Possible Error Codes:**  
 ...  
 
