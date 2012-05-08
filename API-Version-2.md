@@ -117,3 +117,58 @@ Items can be accessed as a subcategory of the Clipboard.
 **Possible Error Codes:**  
 ...  
 
+## Users
+Creating users is currently only allowed for certain clients, to enforce acceptance of ToS and Privacy Policy. Once I figured out how to solve this problem, it __might__ become public.  
+However, updating and deleting users is allowed under the limitations and conditions below.
+
+__All writing user related actions need to be authenticated using the HTTP Digest method. A token will not be enough here.__
+
+###Requesting a Token to replace the users credentials
+**URL:** `GET /v2/user/token`  
+**Parameters:** Necessarily username and password via HTTP Digest Auth
+Sample output:  
+```
+{
+  "code": 200,
+  "payload":
+  {
+     "token":"b229454a89ab6366cee93ad9838d8412bf54aa057de48c2cfb8be88c8051ae3160e8f802db2530d865e5f3972dad754db423ea3892458b32513f73564026f800",
+     "user": "test",
+     "uid": "4f8dasgc2305893a0e000001",
+     "expires": 1336254017135
+  }
+}
+```
+**Possible Error Codes:**  
+...  
+
+###Creating a new user
+**URL:** `POST /v2/user/create/`  
+**Parameters:** API Key that allows to add users. Currently not public. Calling this will hopefully always result in a 401 error.  
+If you have one, you need to send username and password as JSON HTTP body:  
+`{ "user": "yourusername", "password": "yourpassword" }`  
+**Sample output:**  
+```
+{
+  "code": 401,
+  "error":
+  {
+    "http_code":401,
+    "message":"API key is invalid"
+   }
+}
+```
+
+###Updating a user password
+**URL:** `PUT /v2/user/{id}`  
+**Parameters:**  
+* {id} being the users id.
+* Send the new password as JSON HTTP body:  
+`{ "newPassword": "yournewpassword" }`  
+**Sample output:** `{ "code": 200 }`  
+
+###Deleting a user
+**URL:** `DELETE /v1/user/{id}`  
+**Parameters:** {id} being the users id.  
+**Sample output:** `{ "code": 200 }`
+
