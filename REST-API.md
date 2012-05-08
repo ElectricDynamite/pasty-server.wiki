@@ -17,3 +17,10 @@ State: stable, current
 API version 1. Current stable version, however, full of flaws and with a bad design. Version 2 will follow very quickly.
 
 See [API Version 1 Documentation](API-Version-1)
+
+## API Version 2
+State: planning, next
+API version 2. Currently only design ideas and possibilities. Do not Design your application based on this. This is not privded by pasty-server.
+
+
+See [API Version 2 Documentation](API-Version-2)
