@@ -11,19 +11,19 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 
 ### General Response Format
 The API server will generally reply a JSON object with the following fields:  
-
+***
 **Field-Key:** status  
 **Optional:** No  
 **Content:** HTTP Status Code, 200 indicating that everything went as expected.  
 **Content-Type:** Integer  
 **Description:** This field will be in every normal response from Pasty server, indicating the general state of your request. Usually 200 if everything went as expected. Everything else indicates usually an error. For example 401 would indicate that authentication was not successful, 500 would indicate a problem on the server, 400 a problem in your request (like wrong parameters)
-
+***
 **Field-Key:** payload  
 **Optional:** Yes  
 **Content:** A JSON object containing the actual payload, if you requested data from the server.  
 **Content-Type:** Object  
 **Description:** Any response can containt a payload object, that will contain the actual data you requested from the server. See "Payload Response" for details.
-
+***
 **Field-Key:** error  
 **Optional:** Yes  
 **Content:** A JSON object containing information about the error that occured.  
@@ -40,25 +40,24 @@ What fields or objects can be part of an Payload Response is different for each 
 An Error Response happens when something about the request did not work, whether this error took place on server side or client side. Please note that not all errors that can occur will lead to an Error Response. For example a server crash or a network problem will most likely result in a time-out.
 
 The following fields are part of the Error Response, which is a JSON object:  
+***
 **Field-Key:** code_http  
 **Optional:** No  
 **Content:** HTTP Status Code that represents the error that happened.  
 **Content-Type:** Int  
 **Description:** For example 401 indicates that authentication was not successful, 500 would indicate a problem on the server, 400 a problem in your request (like wrong parameters). This is just a broad general HTTP Status Error-Code. More specific error codes can be found in the code_pasty field.
-
+***
 **Field-Key:** code_pasty  
 **Optional:** Yes  
 **Content:** If availabe, a more detailed error code as the HTTP Status Code.  
 **Content-Type:** Int  
 **Description:** This helps when deciding, what error message to represent your user. For example, HTTP Status Code 401 could mean that the provided username / password were wrong, or that a token is expired.  
-
+***
 **Field-Key:** message  
 **Optional:** Yes  
 **Content:** If availabe, a default error message for the error that occured. Currently in english only.  
 **Content-Type:** String  
 **Description:** Provides a default error message. You are encouraged to overwrite this message with a localized version.
-
-***
 
 ## Clipboard
 The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
