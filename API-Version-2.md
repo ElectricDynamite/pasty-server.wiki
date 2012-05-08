@@ -69,7 +69,7 @@ In time, at least XML will also be offered. If you do not specify a format, you 
 
 **Parameters:** None
 
-Sample output:
+**Sample output:**
 {
   "code":200,
   "payload": {
@@ -83,3 +83,7 @@ Sample output:
     ]  
   }
 }
+
+**Returnable Error Codes:**
+...  
+
