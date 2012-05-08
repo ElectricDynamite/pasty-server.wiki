@@ -7,7 +7,7 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 
 1.) HTTP Digest Auth Headers
 
-2.) Calling /v2/user/token with HTTP Digest Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Digest Auth.
+2.) Calling `GET /v2/user/token` with HTTP Digest Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Digest Auth.
 
 ### General Response Format
 The API server will generally reply a JSON object with the following fields:  
@@ -61,10 +61,10 @@ The following fields are part of the Error Response, which is a JSON object:
 ***
 
 ## Clipboard
-The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on
-GET /v2/clipboard/list
-optionally you can specify a format using the file extension. Currently only JSON is supported:
-GET /v2/clipboard/list.json
+The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
+`GET /v2/clipboard/list`
+optionally you can specify a format using the file extension. Currently only JSON is supported:  
+`GET /v2/clipboard/list.json`
 In time, at least XML will also be offered. If you do not specify a format, you will receive JSON.
 
 **Parameters:** None
