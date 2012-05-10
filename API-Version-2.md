@@ -10,7 +10,7 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 2.) Calling `GET /v2/user/token` with HTTP Digest Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Digest Auth.
 
 ### General Response Format
-In addition to setting the appropriate HTTP Status Code, so usually 200. In case of errors 4xx or 5xx, the API server will generally reply with a JSON object with the following fields:  
+In addition to setting the appropriate HTTP Status Code, so usually 200, in case of errors 4xx or 5xx, the API server will generally reply with a JSON object with the following fields:  
 ***
 **Field-Key:** status  
 **Optional:** No  
