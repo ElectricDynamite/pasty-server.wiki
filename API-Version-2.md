@@ -189,9 +189,23 @@ If you have one, you need to send username and password as JSON HTTP body:
 ...  
 
 ###Deleting a user
-**URL:** `DELETE /v1/user/{id}`  
+**URL:** `DELETE /v2/user/{id}`  
 **Parameters:** {id} being the users id.  
 **Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
 ...  
 
+## Server
+This sections covers general queries regarding the server, not users, clipboards or items.
+
+### Version
+**URL:** `GET /v2/server/version`  
+**Parameters:** none  
+**Sample output:**  
+```js
+{
+  "code": 23,
+  "name": "0.2.0 master"
+}```  
+**Possible Error Codes:**  
+...  
