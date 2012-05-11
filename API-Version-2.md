@@ -68,15 +68,15 @@ The Clipboard consists of a collection of Items. It can be accessed using HTTP G
 **Sample output:**
 ```js
 {
-  "code":200,
+  "code": 200,
   "payload": {
     "items": [
-      {"item":"sdsfd","_id":"4fa4ee1b7cdd42230e000003"},
-      {"item":"asdasd","_id":"4fa4ee197cdd42230e000002"},
-      {"item":"1","_id":"4f927e924bf6e71b170001f0"},
-      {"item":"2","_id":"4f927e914bf6e71b170001ed"},
-      {"item":"3","_id":"4f927e914bf6e71b170001ec"},
-      {"item":"4","_id":"4f927e914bf6e71b170001ea"}
+      {"item": "sdsfd", "_id": "4fa4ee1b7cdd42230e000003"},
+      {"item": "asdasd", "_id": "4fa4ee197cdd42230e000002"},
+      {"item": "1", "_id": "4f927e924bf6e71b170001f0"},
+      {"item": "2", "_id": "4f927e914bf6e71b170001ed"},
+      {"item": "3", "_id": "4f927e914bf6e71b170001ec"},
+      {"item": "4", "_id": "4f927e914bf6e71b170001ea"}
     ]  
   }
 }
@@ -91,7 +91,7 @@ Items can be accessed as a subcategory of the Clipboard.
 **URL:** `GET /v2/clipboard/item/{id}`  
 **Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 **Sample output:**  
-```
+```js
 {
   "code": 200,
   "payload": {
@@ -106,7 +106,7 @@ Items can be accessed as a subcategory of the Clipboard.
 ###Creating a new Item
 **URL** `POST /v2/clipboard/item/`  
 **Parameters:** You need to supply the Item content using a HTTP body with JSON: `{ "item": "thestringtoadd" }`  
-**Sample output:** `{ "code": 200 }`  
+**Sample output:** ` { "code": 200 }`  
 **Possible Error Codes:**  
 ...  
 
@@ -127,7 +127,7 @@ __All writing user related actions need to be authenticated using the HTTP Diges
 **URL:** `GET /v2/user/token`  
 **Parameters:** Necessarily username and password via HTTP Digest Auth  
 **Sample output:**  
-```
+```js
 {
   "code": 200,
   "payload":
@@ -146,7 +146,7 @@ __All writing user related actions need to be authenticated using the HTTP Diges
 **URL:** `GET /v2/user/{id}`  
 **Parameters:** {id} being the users id.  
 **Sample output:**  
-```
+```js
 {
   "code": 200,
   "payload": {
@@ -164,7 +164,7 @@ __All writing user related actions need to be authenticated using the HTTP Diges
 If you have one, you need to send username and password as JSON HTTP body:  
 `{ "user": "yourusername", "password": "yourpassword" }`  
 **Sample output:**  
-```
+```js
 {
   "code": 401,
   "error":
