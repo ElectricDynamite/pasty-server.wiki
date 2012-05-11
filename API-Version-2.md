@@ -209,4 +209,4 @@ This sections covers general queries regarding the server, not users, clipboards
 }
 ```  
 **Possible Error Codes:**  
-...  
+* Unexpected errors (Open Issue!)  
