@@ -206,6 +206,7 @@ This sections covers general queries regarding the server, not users, clipboards
 {
   "code": 23,
   "name": "0.2.0 master"
-}```  
+}
+```  
 **Possible Error Codes:**  
 ...  
