@@ -151,7 +151,7 @@ __All writing user related actions need to be authenticated using the HTTP Diges
   "code": 200,
   "payload": {
     "user": "username",
-    "uid": 4f8dasgc2305893a0e000001
+    "uid": "4f8dasgc2305893a0e000001"
   }
 }
 ```
