@@ -66,7 +66,7 @@ The Clipboard consists of a collection of Items. It can be accessed using HTTP G
 **URL**: `/v2/clipboard/list.{format}`  
 **Parameters:** {format} being the output format you want. Currently only JSON (.json) is supported. In time, at least XML will also be offered. If you do not specify a format, you will receive JSON.  
 **Sample output:**
-```
+```js
 {
   "code":200,
   "payload": {
