@@ -34,7 +34,7 @@ In addition to setting the appropriate HTTP Status Code, so usually 200, in case
 ### Payload Response
 A Payload Response is, when the Pasty server sends data to the client, usually because the client requested data from the server. This means, that Payload Responses are a usual case, when requesting via `HTTP GET`. The Payload Response is an JSON object.
 
-What fields or objects can be part of an Payload Response is different for each request and hence documented in the request section.
+Which fields or objects can be part of an Payload Response is different for each request and hence documented in the request section.
 
 ### Error Response
 An Error Response happens when something about the request did not work, whether this error took place on server side or client side. Please note that not all errors that can occur will lead to an Error Response. For example a server crash or a network problem will most likely result in a time-out.
@@ -51,7 +51,7 @@ The following fields are part of the Error Response, which is a JSON object:
 **Optional:** Yes  
 **Content:** If availabe, a more detailed error code as the HTTP Status Code.  
 **Content-Type:** Int  
-**Description:** This helps when deciding, what error message to represent your user. For example, HTTP Status Code 401 could mean that the provided username / password were wrong, or that a token is expired.  
+**Description:** This helps when deciding, what error message to present to your user. For example, HTTP Status Code 401 could mean that the provided username / password were wrong, or that a token is expired.  
 ***
 **Field-Key:** message  
 **Optional:** Yes  
