@@ -1,4 +1,3 @@
-
 # Version 1
 State: **stable, current**  
 API version 1. Current stable version, however, full of flaws and with a bad design. Version 2 will follow very quickly.
@@ -9,7 +8,7 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 1.) Sending username & password via HTTP Headers:  
 `X-Pasty-User`  
 `X-Pasty-Password`  
-(Note: This is likely to change to HTTP Basic/Digest Auth with API version 2)
+(Note: This is likely to change to HTTP Basic Auth with API version 2)
 
 2.) Calling /v1/user/token with `X-Pasty-User` & `X-Pasty-Password` HTTP Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of `X-Pasty-User` and `X-Pasty-Password`.
 
