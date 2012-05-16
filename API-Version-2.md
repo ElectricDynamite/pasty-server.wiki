@@ -16,9 +16,9 @@ In addition to setting the appropriate HTTP Status Code, so usually 200, in case
 ***
 **Field-Key:** status  
 **Optional:** No  
-**Content:** HTTP Status Code, 200 indicating that everything went as expected.  
+**Content:** HTTP Status Code, 2xx indicating that everything went as expected.  
 **Content-Type:** Integer  
-**Description:** This field will be in every normal response from Pasty server, indicating the general state of your request. Usually 200 if everything went as expected. Everything else indicates usually an error. For example 401 would indicate that authentication was not successful, 500 would indicate a problem on the server, 400 a problem in your request (like wrong parameters)
+**Description:** This field will be in every normal response from Pasty server, indicating the general state of your request. Usually 200 or 201 if everything went as expected. Everything else indicates usually an error. For example 401 would indicate that authentication was not successful, 500 would indicate a problem on the server, 400 a problem in your request (like wrong parameters)
 ***
 **Field-Key:** payload  
 **Optional:** Yes  
