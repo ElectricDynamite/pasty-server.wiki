@@ -135,7 +135,7 @@ __All writing user related actions need to be authenticated using the HTTP Diges
 ###Requesting a Token to replace the users credentials
 **URL:** `GET /v2/user/token`  
 **Parameters:** Necessarily username and password via HTTP Digest Auth  
-**Sample output:**  
+**Sample output:** Gives you the token, the user name and user id, and a timestamp in unix seconds when the token will expire.  
 ```js
 {
   "code": 200,
@@ -144,7 +144,7 @@ __All writing user related actions need to be authenticated using the HTTP Diges
      "token":"b229454a89ab6366cee93ad9838d8412bf54aa057de48c2cfb8be88c8051ae3160e8f802db2530d865e5f3972dad754db423ea3892458b32513f73564026f800",
      "user": "test",
      "uid": "4f8dasgc2305893a0e000001",
-     "expires": 1336254017135
+     "expires": 13362540171
   }
 }
 ```
