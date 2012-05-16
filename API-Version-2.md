@@ -24,7 +24,7 @@ In addition to setting the appropriate HTTP Status Code, so usually 200, in case
 **Optional:** Yes  
 **Content:** A JSON object containing the actual payload, if you requested data from the server.  
 **Content-Type:** Object  
-**Description:** Any response can containt a payload object, that will contain the actual data you requested from the server. See "Payload Response" for details.
+**Description:** Any response can contain a payload object, that will contain the actual data you requested from the server. See "Payload Response" for details.
 ***
 **Field-Key:** error  
 **Optional:** Yes  
