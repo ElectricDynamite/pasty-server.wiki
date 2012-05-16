@@ -112,10 +112,10 @@ Items can be accessed as a subcategory of the Clipboard.
 ```js
 {
   "code": 200,
-  "payload: {
+  "payload": {
     "_id": "4f927e914bf6e71b170001ea" }
 }
-```  
+```
 **Possible Error Codes:**  
 ...  
 
