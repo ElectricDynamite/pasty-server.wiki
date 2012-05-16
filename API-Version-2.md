@@ -7,7 +7,7 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 
 1.) HTTP Basic Auth Headers
 
-2.) Calling `GET /v2/user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Digest Auth.
+2.) Calling `GET /v2/user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Basic Auth.
 
 3.) There is also a legecy method of setting `X-Pasty-User` and `X-Pasty-Password`. * But you are strongly encouraged to leave your finger of off this, as it may vanish in upcoming version.
 
@@ -130,11 +130,11 @@ Items can be accessed as a subcategory of the Clipboard.
 Creating users is currently only allowed for certain clients, to enforce acceptance of ToS and Privacy Policy. Once I figured out how to solve this problem, it __might__ become public.  
 However, updating and deleting users is allowed under the limitations and conditions below.
 
-__All writing user related actions need to be authenticated using the HTTP Digest method. A token will not be enough here.__
+__All writing user related actions need to be authenticated using the HTTP Basic method. A token will not be enough here.__
 
 ###Requesting a Token to replace the users credentials
 **URL:** `GET /v2/user/token`  
-**Parameters:** Necessarily username and password via HTTP Digest Auth  
+**Parameters:** Necessarily username and password via HTTP Baisc Auth  
 **Sample output:** Gives you the token, the user name and user id, and a timestamp in unix seconds when the token will expire.  
 ```js
 {
