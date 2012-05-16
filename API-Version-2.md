@@ -108,7 +108,13 @@ Items can be accessed as a subcategory of the Clipboard.
 ###Creating a new Item
 **URL** `POST /v2/clipboard/item/`  
 **Parameters:** You need to supply the Item content using a HTTP body with JSON: `{ "item": "thestringtoadd" }`  
-**Sample output:** ` { "code": 200 }`  
+**Sample output:** ```js
+{
+  "code": 200,
+  "payload: {
+    "_id": "4f927e914bf6e71b170001ea" }
+}
+```  
 **Possible Error Codes:**  
 ...  
 
