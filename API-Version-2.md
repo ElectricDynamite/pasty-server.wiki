@@ -134,7 +134,7 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 
 ###Requesting a Token to replace the users credentials
 **URL:** `GET /v2/user/token`  
-**Parameters:** Necessarily username and password via HTTP Baisc Auth  
+**Parameters:** Necessarily username and password via HTTP Basic Auth  
 **Sample output:** Gives you the token, the user name and user id, and a timestamp in unix seconds when the token will expire.  
 ```js
 {
@@ -150,6 +150,21 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 ```
 **Possible Error Codes:**  
 ...  
+
+###Checking validity of a User Token
+**URL:** `GET /v2/user/token/validity`  
+**Parameters:** `X-Pasty-Token` HTTP Header  
+**Sample output:** Will tell you if a token is valid (HTTP Status Code 200 and a payload) or not (HTTP Status Code 401).
+```js
+{
+  "code": 200,
+  "payload": {
+    "expires": 13362540171
+  }
+}
+```
+**Possible Error Codes:**  
+...
 
 ###Getting user information
 **URL:** `GET /v2/user/{id}`  
