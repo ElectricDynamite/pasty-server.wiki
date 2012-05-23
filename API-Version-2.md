@@ -227,10 +227,13 @@ This sections covers general queries regarding the server, not users, clipboards
 **Parameters:** none  
 **Sample output:**  
 ```js
-{
-  "code": 23,
-  "name": "0.2.0 master"
+{ 
+  code: 200,
+  payload: {
+    code: 29,
+    name: '0.2.0 master'
+  }
 }
-```  
+```
 **Possible Error Codes:**  
 * Unexpected errors (Open Issue!)  
