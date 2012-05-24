@@ -183,7 +183,7 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 ...  
 
 ###Creating a new user
-**URL:** `POST /v2/user/create/`  
+**URL:** `POST /v2/user/`  
 **Parameters:** API Key that allows to add users. Currently not public. Calling this will hopefully always result in a 401 error.  
 If you have one, you need to send username and password as JSON HTTP body:  
 `{ "user": "yourusername", "password": "yourpassword" }`  
