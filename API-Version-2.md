@@ -168,7 +168,7 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 
 ###Getting user information
 **URL:** `GET /v2/user/{id}`  
-**Parameters:** {id} being the users id.  
+**Parameters:** {id} being the users id. If {id} is ommitted, the authenticated users information will be delivered.  
 **Sample output:**  
 ```js
 {
