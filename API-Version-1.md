@@ -1,6 +1,6 @@
 # Version 1
-State: **stable, current**  
-API version 1. Current stable version, however, full of flaws and with a bad design. Version 2 will follow very quickly.
+State: **stable, obsolete**  
+API version 1. Intial version full of flaws and with a bad design. You should not use this version anymore.
 
 ## General
 Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of two ways:
