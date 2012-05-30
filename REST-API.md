@@ -5,8 +5,8 @@ The Pasty server offers a REST API that will be stable for each release. API cha
 ## API Server
 
 **Host:** api.pastyapp.org  
-**SSL-Port:** 443  
-**NON-SSL-Port:** 80  
+**HTTPS-Port:** 443  
+**HTTP-Port:** 80  
 *You are* **always** *encouraged to use SSL. However the certificate used is signed with an intermediate ca cert, that not all clients will accept.*  
 
 
