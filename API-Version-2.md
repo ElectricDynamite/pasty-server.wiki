@@ -5,7 +5,7 @@ The current stable API version that you should use within your applications.
 ## General
 Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of three* ways:
 
-1.) HTTP Basic Auth Headers. This is the currently preferred method until I have decided which way the authentication should go.
+1.) HTTP Basic Auth Headers. This is the currently preferred method until I have decided which way the authentication should go. It is important to invest in using SSL since HTTP Basic Auth headers do NOT provide encryption!
 
 2.) Calling `GET /v2/user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Basic Auth. **But you are strongly encouraged to leave your finger of off this, as it may vanish in upcoming version.**
 
