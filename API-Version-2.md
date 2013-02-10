@@ -5,11 +5,11 @@ The current stable API version that you should use within your applications.
 ## General
 Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of three* ways:
 
-1.) HTTP Basic Auth Headers
+1.) HTTP Basic Auth Headers. This is the currently preferred method until I have decided which way the authentication should go.
 
-2.) Calling `GET /v2/user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Basic Auth.
+2.) Calling `GET /v2/user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Basic Auth. **But you are strongly encouraged to leave your finger of off this, as it may vanish in upcoming version.**
 
-3.) There is also a legecy method of setting `X-Pasty-User` and `X-Pasty-Password`. * But you are strongly encouraged to leave your finger of off this, as it may vanish in upcoming version.
+3.) There is also a legecy method of setting `X-Pasty-User` and `X-Pasty-Password`. **But you are strongly encouraged to leave your finger of off this, as it may vanish in upcoming version.**
 
 ### General Response Format
 In addition to setting the appropriate HTTP Status Code, so usually 2xx, in case of errors 4xx or 5xx, the API server will generally reply with a JSON object with the following fields:  
