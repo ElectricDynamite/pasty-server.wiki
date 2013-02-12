@@ -14,7 +14,7 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 ### General Response Format
 In addition to setting the appropriate HTTP Status Code, so usually 2xx, in case of errors 4xx or 5xx, the API server will generally reply with a JSON object with the following fields:  
 ***
-**Field-Key:** status  
+**Field-Key:** code
 **Optional:** No  
 **Content:** HTTP Status Code, 2xx indicating that everything went as expected.  
 **Content-Type:** Integer  
