@@ -9,6 +9,9 @@ The Pasty server offers a REST API that will be stable for each release. API cha
 **HTTP-Port:** 80  
 *You are* **always** *encouraged to use SSL. However the certificate used is signed with an intermediate ca cert, that not all clients will accept.*  
 
+## API Version 2.1
+State: experimental, internal
+API version 2.1. Adds enhanced functionality to API version 2. Since it breaks with the rules of v2 it is internal use only. However these changes will most likely result in v3.
 
 ## API Version 2
 State: stable, current
