@@ -1,5 +1,5 @@
 # REST API Version 2
-State: **stable, current**  
+State: **stable, obsolete**  
 The current stable API version that you should use within your applications.
 
 ## General
