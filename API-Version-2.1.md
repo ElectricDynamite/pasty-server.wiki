@@ -6,9 +6,9 @@ The current stable API version that you should use within your applications.
 The following changes were made since version 2.0:
 
 ### New API endpoints
- * `/devices/android` Supports GET and POST, GETs a list of registered Android devices or POSTs a new once
- * `/devicse/android/:regID` Supports GET and DELETE, GETs information about or DELETEs an Android device for [GCM](https://developer.android.com/google/gcm/index.html)
- * `/server/user/available` Supports GET, checks availability of a username
+ * `/v2.1/devices/android` Supports GET and POST, GETs a list of registered Android devices or POSTs a new once
+ * `/v2.1/devicse/android/:regID` Supports GET and DELETE, GETs information about or DELETEs an Android device for [GCM](https://developer.android.com/google/gcm/index.html)
+ * `/v2.1/server/user/available` Supports GET, checks availability of a username
 
 ### RestError responses
 API 2.1 respondes with RestErrors as defined by the [Restify API](http://mcavage.me/node-restify/)
@@ -22,7 +22,7 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 
 1.) HTTP Basic Auth Headers. This is the currently preferred method until I have decided which way the authentication should go. It is important to invest in using SSL since HTTP Basic Auth headers do NOT provide encryption!
 
-2.) Calling `GET /user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Basic Auth. **But you are strongly encouraged to leave your finger off of this, as it may vanish in upcoming version.**
+2.) Calling `GET /v2.1/user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Basic Auth. **But you are strongly encouraged to leave your finger off of this, as it may vanish in upcoming version.**
 
 3.) There is also a legacy method of setting `X-Pasty-User` and `X-Pasty-Password`. **But you are strongly encouraged to leave your finger off of this, as it may vanish in upcoming version.**
 
@@ -71,7 +71,7 @@ The following fields are part of the Error Response, which is a JSON object:
 ## Clipboard
 The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
 
-**URL**: `/clipboard/list.json`  
+**URL**: `/v2.1/clipboard/list.json`  
 **Parameters:** None
 **Sample output:**
 ```js
@@ -96,7 +96,7 @@ The Clipboard consists of a collection of Items. It can be accessed using HTTP G
 Items can be accessed as a subcategory of the Clipboard.
 
 ### Get an Item
-**URL:** `GET /clipboard/item/{id}`  
+**URL:** `GET /v2.1/clipboard/item/{id}`  
 **Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 **Sample output:**  
 ```js
@@ -112,7 +112,7 @@ Items can be accessed as a subcategory of the Clipboard.
 ...  
 
 ###Creating a new Item
-**URL** `POST /clipboard/item/`  
+**URL** `POST /v2.1/clipboard/item/`  
 **Parameters:** You need to supply the Item content using a HTTP body with JSON: `{ "item": "thestringtoadd" }`  
 **Sample output:** Will send you the Object Id of the newly created item.  
 ```js
@@ -126,7 +126,7 @@ Items can be accessed as a subcategory of the Clipboard.
 ...  
 
 ###Deleting an Item
-**URL:** `DELETE /clipboard/item/{id}`  
+**URL:** `DELETE /v2.1/clipboard/item/{id}`  
 **Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 **Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
@@ -139,7 +139,7 @@ However, updating and deleting users is allowed under the limitations and condit
 __All writing user related actions need to be authenticated using the HTTP Basic method. A token will not be enough here.__
 
 ###Requesting a Token to replace the users credentials
-**URL:** `GET /user/token`  
+**URL:** `GET /v2.1/user/token`  
 **Parameters:** Necessarily username and password via HTTP Basic Auth  
 **Sample output:** Gives you the token, the user name and user id, and a timestamp in unix seconds when the token will expire.  
 ```js
@@ -158,7 +158,7 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 ...  
 
 ###Checking validity of a User Token
-**URL:** `GET /user/token/validity`  
+**URL:** `GET /v2.1/user/token/validity`  
 **Parameters:** `X-Pasty-Token` HTTP Header  
 **Sample output:** Will tell you if a token is valid (HTTP Status Code 200 and a payload) or not (HTTP Status Code 401).
 ```js
@@ -173,7 +173,7 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 ...
 
 ###Getting user information
-**URL:** `GET /user/{id}`  
+**URL:** `GET /v2.1/user/{id}`  
 **Parameters:** {id} being the users id. If {id} is ommitted, the authenticated users information will be delivered.  
 **Sample output:**  
 ```js
@@ -189,7 +189,7 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 ...  
 
 ###Creating a new user
-**URL:** `POST /user/`  
+**URL:** `POST /v2.1/user/`  
 **Parameters:** API Key that allows to add users. Currently not public. Calling this will hopefully always result in a 401 error.  
 If you have one, you need to send username and password as JSON HTTP body:  
 `{ "user": "yourusername", "password": "yourpassword" }`  
@@ -204,7 +204,7 @@ If you have one, you need to send username and password as JSON HTTP body:
 ...  
 
 ###Updating a user password
-**URL:** `PUT /user/{id}`  
+**URL:** `PUT /v2.1/user/{id}`  
 **Parameters:**  
 * {id} being the users id.
 * Send the new password as JSON HTTP body:  
@@ -215,7 +215,7 @@ If you have one, you need to send username and password as JSON HTTP body:
 ...  
 
 ###Deleting a user
-**URL:** `DELETE /user/{id}`  
+**URL:** `DELETE /v2.1/user/{id}`  
 **Parameters:** {id} being the users id.  
 **Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
@@ -226,7 +226,7 @@ This sections covers all queries regarding devices the user registered with Past
 Right now this only covers Android devices which are registered for [GCM](https://developer.android.com/google/gcm/index.html) in order to use the clipboard push functionality.
 
 ###Registering a new device
-**URL:** `POST /devices/android`  
+**URL:** `POST /v2.1/devices/android`  
 **Parameters:** {regId} being the regId the Android device received using the device's local GCM instance (See GCM documentation).
 **Sample output:**  
 ```js
@@ -238,7 +238,7 @@ Right now this only covers Android devices which are registered for [GCM](https:
 ...  
 
 ###Listing all registered Android devices
-**URL:** `GET/devices/android`  
+**URL:** `GET /v2.1/devices/android`  
 **Parameters:** none  
 **Sample output:** A payload response containing a "devices" array with all registered devices.   
 ```js
@@ -266,7 +266,7 @@ Right now this only covers Android devices which are registered for [GCM](https:
 ... 
  
 ###Get information for a registered device
-**URL:** `GET /devices/android/{regId}`  
+**URL:** `GET /v2.1/devices/android/{regId}`  
 **Parameters:** {regId} being the regId the registered Android device you want information about (See GCM documentation).
 **Sample output:** A payload response containing a "device" object with the device's information.   
 ```js
@@ -287,7 +287,7 @@ Right now this only covers Android devices which are registered for [GCM](https:
 ...  
 
 ###Unregistering a device
-**URL:** `DELETE /devices/android/{regId}`  
+**URL:** `DELETE /v2.1/devices/android/{regId}`  
 **Parameters:** {regId} being the regId the registered Android device you want to unregister(See GCM documentation).
 **Sample output:**  
 ```js
@@ -302,7 +302,7 @@ Right now this only covers Android devices which are registered for [GCM](https:
 This sections covers general queries regarding the server and its environment, not existing users, clipboards or items.
 
 ### Version
-**URL:** `GET /server/version`  
+**URL:** `GET /v2.1/server/version`  
 **Parameters:** none  
 **Sample output:**  
 ```js
@@ -318,7 +318,7 @@ This sections covers general queries regarding the server and its environment, n
 * Unexpected errors (Open Issue!)  
 
 ### Username availability
-**URL:** `GET /server/user/available`  
+**URL:** `GET /v2.1/server/user/available`  
 **Parameters:** {username}, being the username to check for availability  
 **Sample output:** Returns a payload response with the username and available true or false 
 ```js
