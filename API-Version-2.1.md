@@ -7,7 +7,7 @@ The following changes were made since version 2.0:
 
 ### New API endpoints
  * `/v2.1/devices/android` Supports GET and POST, GETs a list of registered Android devices or POSTs a new one
- * `/v2.1/device/android/:regID` Supports GET and DELETE, GETs information about or DELETEs an Android device for [GCM](https://developer.android.com/google/gcm/index.html)
+ * `/v2.1/devices/android/:regID` Supports GET and DELETE, GETs information about or DELETEs an Android device for [GCM](https://developer.android.com/google/gcm/index.html)
  * `/v2.1/server/user/available` Supports GET, checks availability of a username
 
 ### RestError responses
