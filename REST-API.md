@@ -41,7 +41,7 @@ See [API Version 2.1 Documentation](API-Version-2.1)
 ***
 ## API Version 2
 State: stable, obsolete
-API version 2. The current API version that you should use.
+API version 2. The previous API version. You should not develope for this version anymore, but still using it is fine.
 
 
 See [API Version 2 Documentation](API-Version-2)
