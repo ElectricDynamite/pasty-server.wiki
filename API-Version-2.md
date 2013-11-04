@@ -1,6 +1,6 @@
 # REST API Version 2
 State: **stable, obsolete**  
-The current stable API version that you should use within your applications.
+The previous stable API version that you should not develope for anymore. However, still using it is fine.
 
 ## General
 Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of three* ways:
