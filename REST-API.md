@@ -32,7 +32,7 @@ As you can see the server will not accept this request, telling you, that your A
 ***
 
 ## API Version 2.1
-State: stable, current
+State: stable, current  
 API version 2.1. Adds enhanced functionality to API version 2. The current API version that you should use.
 
 
@@ -40,7 +40,7 @@ See [API Version 2.1 Documentation](API-Version-2.1)
 
 ***
 ## API Version 2
-State: stable, obsolete
+State: stable, obsolete  
 API version 2. The previous API version. You should not develope for this version anymore, but still using it is fine.
 
 
@@ -48,7 +48,7 @@ See [API Version 2 Documentation](API-Version-2)
 
 ***
 ## API Version 1
-State: stable, obsolete
+State: stable, obsolete  
 API version 1. Initial version, however, full of flaws and with a bad design. Most likely to vanish from production in time.
 
 See [API Version 1 Documentation](API-Version-1)
