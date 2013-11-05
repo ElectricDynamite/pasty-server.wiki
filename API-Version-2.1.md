@@ -18,13 +18,14 @@ This means, that the error reporting format has changed from version 2.0. All po
 The answers are now GZIP compressed if supported by the client
 
 ## General
-Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of three* ways:
+Besides a call to create a user, which is protected by an API key, all calls must be authenticated. This can happen in one of three ways:
 
 1.) HTTP Basic Auth Headers. This is the currently preferred method until I have decided which way the authentication should go. It is important to invest in using SSL since HTTP Basic Auth headers do NOT provide encryption!
 
 2.) Calling `GET /v2.1/user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Basic Auth. **But you are strongly encouraged to leave your finger off of this, as it may vanish in upcoming version.**
 
 3.) There is also a legacy method of setting `X-Pasty-User` and `X-Pasty-Password`. **But you are strongly encouraged to leave your finger off of this, as it may vanish in upcoming version.**
+
 
 ### General Response Format
 In addition to setting the appropriate HTTP Status Code, so usually 2xx when everything worked fine, or 4xx or 5xx in case of errors, the API server will generally reply with a JSON object containing the following fields:  
