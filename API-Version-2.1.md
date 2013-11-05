@@ -22,9 +22,9 @@ Besides a call to create a user, which is protected by an API key, all calls mus
 
 1.) HTTP Basic Auth Headers. This is the currently preferred method until I have decided which way the authentication should go. It is important to invest in using SSL since HTTP Basic Auth headers do NOT provide encryption!
 
-2.) Calling `GET /v2.1/user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Basic Auth. **But you are strongly encouraged to leave your finger off of this, as it may vanish in upcoming version.**
+2.) Calling `GET /v2.1/user/token` with HTTP Basic Auth Headers set. This will return a token that can be used instead of the credentials. You will then need to set `X-Pasty-Token` as HTTP header instead of HTTP Basic Auth. **But this method is deprecated and will be replaced by OAUTH2 in upcoming versions.**
 
-3.) There is also a legacy method of setting `X-Pasty-User` and `X-Pasty-Password`. **But you are strongly encouraged to leave your finger off of this, as it may vanish in upcoming version.**
+3.) There is also a legacy method of setting `X-Pasty-User` and `X-Pasty-Password`. **But this method is deprecated. You should not use it. It will vanish soon.**
 
 
 ### General Response Format
