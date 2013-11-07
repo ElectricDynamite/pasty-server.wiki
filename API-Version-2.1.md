@@ -73,7 +73,7 @@ The following fields are part of the Error Response, which is a JSON object:
 The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
 
 **URI**: `/v2.1/clipboard/list.json`  
-**Method**: `GET`
+**Method**: `GET`  
 **Parameters:** None
 **Sample output:**
 ```js
@@ -199,9 +199,10 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 ###Creating a new user
 **URI:** `/v2.1/user/`     
 **Method**: `POST`  
-**Parameters:** API Key that allows to add users. Currently not public. Calling this will hopefully always result in a 401 error. Make sure you send an `Content-Type: application/json` header, to make sure the body does not get interpreted the wrong way.   
+**Parameters:** API Key that allows to add users. Currently not public. Calling this will hopefully always result in a 401 error.   
 If you have one, you need to send username and password as JSON HTTP body:  
 `{ "user": "yourusername", "password": "yourpassword" }`  
+Make sure you send an `Content-Type: application/json` header, to make sure the body does not get interpreted the wrong way.  
 **Sample output:**  
 ```js
 {
@@ -282,7 +283,7 @@ Right now this only covers Android devices which are registered for [GCM](https:
 ###Get information for a registered device
 **URI:** `/v2.1/devices/android/{regId}`  
 **Method**: `GET`  
-**Parameters:** {regId} being the regId the registered Android device you want information about (See GCM documentation).
+**Parameters:** {regId} being the regId the registered Android device you want information about (See GCM documentation).  
 **Sample output:** A payload response containing a "device" object with the device's information.   
 ```js
 {
@@ -304,7 +305,7 @@ Right now this only covers Android devices which are registered for [GCM](https:
 ###Unregistering a device
 **URI:** `/v2.1/devices/android/{regId}`  
 **Method**: `DELETE`  
-**Parameters:** {regId} being the regId the registered Android device you want to unregister(See GCM documentation).
+**Parameters:** {regId} being the regId the registered Android device you want to unregister(See GCM documentation).  
 **Sample output:**  
 ```js
 {
@@ -335,7 +336,7 @@ This sections covers general queries regarding the server and its environment, n
 * Unexpected errors (Open Issue!)  
 
 ### Username availability
-**URI:** `/v2.1/server/user/available`
+**URI:** `/v2.1/server/user/available`  
 **Method**: `GET`    
 **Parameters:** {username}, being the username to check for availability  
 **Sample output:** Returns a payload response with the username and available true or false 
