@@ -72,7 +72,8 @@ The following fields are part of the Error Response, which is a JSON object:
 ## Clipboard
 The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
 
-**URL**: `/v2.1/clipboard/list.json`  
+**URI**: `/v2.1/clipboard/list.json`  
+**Method**: `GET`
 **Parameters:** None
 **Sample output:**
 ```js
@@ -97,7 +98,8 @@ The Clipboard consists of a collection of Items. It can be accessed using HTTP G
 Items can be accessed as a subcategory of the Clipboard.
 
 ### Get an Item
-**URL:** `GET /v2.1/clipboard/item/{id}`  
+**URI:** `/v2.1/clipboard/item/{id}`  
+**Method**: `GET`  
 **Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 **Sample output:**  
 ```js
@@ -113,8 +115,9 @@ Items can be accessed as a subcategory of the Clipboard.
 ...  
 
 ###Creating a new Item
-**URL** `POST /v2.1/clipboard/item/`  
-**Parameters:** You need to supply the Item content using a HTTP body with JSON: `{ "item": "thestringtoadd" }`  
+**URI** `/v2.1/clipboard/item/`   
+**Method**: `POST`  
+**Parameters:** You need to supply the Item content using a HTTP body with JSON: `{ "item": "thestringtoadd" }`. Make sure you send an `Content-Type: application/json` header, to make sure the body does not get interpreted the wrong way.  
 **Sample output:** Will send you the Object Id of the newly created item.  
 ```js
 {
@@ -127,7 +130,8 @@ Items can be accessed as a subcategory of the Clipboard.
 ...  
 
 ###Deleting an Item
-**URL:** `DELETE /v2.1/clipboard/item/{id}`  
+**URI:** `/v2.1/clipboard/item/{id}`     
+**Method**: `DELETE`  
 **Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
 **Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
@@ -140,7 +144,8 @@ However, updating and deleting users is allowed under the limitations and condit
 __All writing user related actions need to be authenticated using the HTTP Basic method. A token will not be enough here.__
 
 ###Requesting a Token to replace the users credentials
-**URL:** `GET /v2.1/user/token`  
+**URI:** `/v2.1/user/token`     
+**Method**: `GET`  
 **Parameters:** Necessarily username and password via HTTP Basic Auth  
 **Sample output:** Gives you the token, the user name and user id, and a timestamp in unix seconds when the token will expire.  
 ```js
@@ -159,7 +164,8 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 ...  
 
 ###Checking validity of a User Token
-**URL:** `GET /v2.1/user/token/validity`  
+**URI:** `/v2.1/user/token/validity`     
+**Method**: `GET`  
 **Parameters:** `X-Pasty-Token` HTTP Header  
 **Sample output:** Will tell you if a token is valid (HTTP Status Code 200 and a payload) or not (HTTP Status Code 401).
 ```js
@@ -174,7 +180,8 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 ...
 
 ###Getting user information
-**URL:** `GET /v2.1/user/{id}`  
+**URI:** `/v2.1/user/{id}`     
+**Method**: `GET`  
 **Parameters:** {id} being the users id. If {id} is ommitted, the authenticated users information will be delivered.  
 **Sample output:**  
 ```js
@@ -190,8 +197,9 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 ...  
 
 ###Creating a new user
-**URL:** `POST /v2.1/user/`  
-**Parameters:** API Key that allows to add users. Currently not public. Calling this will hopefully always result in a 401 error.  
+**URI:** `/v2.1/user/`     
+**Method**: `POST`  
+**Parameters:** API Key that allows to add users. Currently not public. Calling this will hopefully always result in a 401 error. Make sure you send an `Content-Type: application/json` header, to make sure the body does not get interpreted the wrong way.   
 If you have one, you need to send username and password as JSON HTTP body:  
 `{ "user": "yourusername", "password": "yourpassword" }`  
 **Sample output:**  
@@ -205,18 +213,21 @@ If you have one, you need to send username and password as JSON HTTP body:
 ...  
 
 ###Updating a user password
-**URL:** `PUT /v2.1/user/{id}`  
-**Parameters:**  
+**URI:** `/v2.1/user/{id}`  
+**Method**: `PUT`  
+**Parameters:**    
 * {id} being the users id.
 * Send the new password as JSON HTTP body:  
 `{ "newPassword": "yournewpassword" }`  
+Make sure you send an `Content-Type: application/json` header, to make sure the body does not get interpreted the wrong way.  
 
 **Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
 ...  
 
 ###Deleting a user
-**URL:** `DELETE /v2.1/user/{id}`  
+**URI:** `/v2.1/user/{id}`  
+**Method**: `DELETE`  
 **Parameters:** {id} being the users id.  
 **Sample output:** `{ "code": 200 }`  
 **Possible Error Codes:**  
@@ -227,8 +238,9 @@ This sections covers all queries regarding devices the user registered with Past
 Right now this only covers Android devices which are registered for [GCM](https://developer.android.com/google/gcm/index.html) in order to use the clipboard push functionality.
 
 ###Registering a new device
-**URL:** `POST /v2.1/devices/android`  
-**Parameters:** {regId} being the regId the Android device received using the device's local GCM instance (See GCM documentation).
+**URI:** `/v2.1/devices/android`  
+**Method**: `POST`  
+**Parameters:** {regId} being the regId the Android device received using the device's local GCM instance (See GCM documentation). Make sure you send an `Content-Type: application/json` header, to make sure the body does not get interpreted the wrong way.  
 **Sample output:**  
 ```js
 {
@@ -239,7 +251,8 @@ Right now this only covers Android devices which are registered for [GCM](https:
 ...  
 
 ###Listing all registered Android devices
-**URL:** `GET /v2.1/devices/android`  
+**URI:** `/v2.1/devices/android`  
+**Method**: `GET`  
 **Parameters:** none  
 **Sample output:** A payload response containing a "devices" array with all registered devices.   
 ```js
@@ -267,7 +280,8 @@ Right now this only covers Android devices which are registered for [GCM](https:
 ... 
  
 ###Get information for a registered device
-**URL:** `GET /v2.1/devices/android/{regId}`  
+**URI:** `/v2.1/devices/android/{regId}`  
+**Method**: `GET`  
 **Parameters:** {regId} being the regId the registered Android device you want information about (See GCM documentation).
 **Sample output:** A payload response containing a "device" object with the device's information.   
 ```js
@@ -288,7 +302,8 @@ Right now this only covers Android devices which are registered for [GCM](https:
 ...  
 
 ###Unregistering a device
-**URL:** `DELETE /v2.1/devices/android/{regId}`  
+**URI:** `/v2.1/devices/android/{regId}`  
+**Method**: `DELETE`  
 **Parameters:** {regId} being the regId the registered Android device you want to unregister(See GCM documentation).
 **Sample output:**  
 ```js
@@ -303,7 +318,8 @@ Right now this only covers Android devices which are registered for [GCM](https:
 This sections covers general queries regarding the server and its environment, not existing users, clipboards or items.
 
 ### Version
-**URL:** `GET /v2.1/server/version`  
+**URL:** `/v2.1/server/version`  
+**Method**: `GET`  
 **Parameters:** none  
 **Sample output:**  
 ```js
@@ -319,7 +335,8 @@ This sections covers general queries regarding the server and its environment, n
 * Unexpected errors (Open Issue!)  
 
 ### Username availability
-**URL:** `GET /v2.1/server/user/available`  
+**URI:** `/v2.1/server/user/available`
+**Method**: `GET`    
 **Parameters:** {username}, being the username to check for availability  
 **Sample output:** Returns a payload response with the username and available true or false 
 ```js
