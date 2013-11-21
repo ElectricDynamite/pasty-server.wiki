@@ -69,6 +69,8 @@ The following fields are part of the Error Response, which is a JSON object:
 **Description:** Provides a default error message. You are encouraged to overwrite this message with a localized version.
 ***
 
+# API Endpoints
+
 ## Clipboard
 The Clipboard consists of a collection of Items. It can be accessed using HTTP GET on  
 
