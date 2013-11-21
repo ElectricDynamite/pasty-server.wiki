@@ -34,7 +34,7 @@ In addition to setting the appropriate HTTP Status Code, so usually 2xx when eve
 **Optional:** No for positive responses  
 **Content:** HTTP Status Code, 2xx indicating that everything went as expected.  
 **Content-Type:** Integer  
-**Description:** This field will be in every normal response from Pasty server, indicating the general state of your request. Usually 200 or 201 if everything went as expected. Errors do not contains this field anymore, which renders ist mood in general, probably resulting in its removal in API version 3
+**Description:** This field will be in every normal response from Pasty server, indicating the general state of your request. Usually 200 or 201 if everything went as expected. Errors do not contains this field anymore, which renders it moot in general, probably resulting in its removal in API version 3. You should prefer to work with the actual StatusCode from the HTTP headers.
 ***
 **Field-Key:** payload  
 **Optional:** Yes  
