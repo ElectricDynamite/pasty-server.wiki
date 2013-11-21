@@ -76,7 +76,7 @@ The Clipboard consists of a collection of Items. It can be accessed using HTTP G
 
 **URI**: `/v2.1/clipboard/list.json`  
 **Method**: `GET`  
-**Parameters:** None
+**Parameters:** None  
 **Sample output:**
 ```js
 {
