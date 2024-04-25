@@ -11,7 +11,7 @@ The following changes were made since version 2.0:
  * `/v2.1/server/user/available` Supports GET, checks availability of a username
 
 ### RestError responses
-API 2.1 respondes with RestErrors as defined by the [Restify API](http://mcavage.me/node-restify/)
+API 2.1 respondes with RestErrors as defined by the [Restify API](http://restify.com/docs/server-api/#errors)
 This means, that the error reporting format has changed from version 2.0. All positive answers are completely the same as version 2.0 with the exception of /clipboard/list.json, which always expects .json as format.
 
 ### GZIP support
