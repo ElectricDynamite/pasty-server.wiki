@@ -96,7 +96,7 @@ The Clipboard consists of a collection of Items. It can be accessed using HTTP G
 **Possible Error Codes:**  
 ...  
 
-##Items
+## Items
 Items can be accessed as a subcategory of the Clipboard.
 
 ### Get an Item
@@ -116,7 +116,7 @@ Items can be accessed as a subcategory of the Clipboard.
 **Possible Error Codes:**  
 ...  
 
-###Creating a new Item
+### Creating a new Item
 **URI** `/v2.1/clipboard/item/`   
 **Method**: `POST`  
 **Parameters:** You need to supply the Item content using a HTTP body with JSON: `{ "item": "thestringtoadd" }`. Make sure you send an `Content-Type: application/json` header, to make sure the body does not get interpreted the wrong way.  
@@ -131,7 +131,7 @@ Items can be accessed as a subcategory of the Clipboard.
 **Possible Error Codes:**  
 ...  
 
-###Deleting an Item
+### Deleting an Item
 **URI:** `/v2.1/clipboard/item/{id}`     
 **Method**: `DELETE`  
 **Parameters:** {id} being the Object Id of the Item (Obtained by getting the Clipboard)  
@@ -145,7 +145,7 @@ However, updating and deleting users is allowed under the limitations and condit
 
 __All writing user related actions need to be authenticated using the HTTP Basic method. A token will not be enough here.__
 
-###Requesting a Token to replace the users credentials
+### Requesting a Token to replace the users credentials
 **URI:** `/v2.1/user/token`     
 **Method**: `GET`  
 **Parameters:** Necessarily username and password via HTTP Basic Auth  
@@ -165,7 +165,7 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 **Possible Error Codes:**  
 ...  
 
-###Checking validity of a User Token
+### Checking validity of a User Token
 **URI:** `/v2.1/user/token/validity`     
 **Method**: `GET`  
 **Parameters:** `X-Pasty-Token` HTTP Header  
@@ -181,7 +181,7 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 **Possible Error Codes:**  
 ...
 
-###Getting user information
+### Getting user information
 **URI:** `/v2.1/user/{id}`     
 **Method**: `GET`  
 **Parameters:** {id} being the users id. If {id} is ommitted, the authenticated users information will be delivered.  
@@ -198,7 +198,7 @@ __All writing user related actions need to be authenticated using the HTTP Basic
 **Possible Error Codes:**  
 ...  
 
-###Creating a new user
+### Creating a new user
 **URI:** `/v2.1/user/`     
 **Method**: `POST`  
 **Parameters:** API Key that allows to add users. Currently not public. Calling this will hopefully always result in a 401 error.   
@@ -215,7 +215,7 @@ Make sure you send an `Content-Type: application/json` header, to make sure the 
 **Possible Error Codes:**  
 ...  
 
-###Updating a user password
+### Updating a user password
 **URI:** `/v2.1/user/{id}`  
 **Method**: `PUT`  
 **Parameters:**    
@@ -228,7 +228,7 @@ Make sure you send an `Content-Type: application/json` header, to make sure the 
 **Possible Error Codes:**  
 ...  
 
-###Deleting a user
+### Deleting a user
 **URI:** `/v2.1/user/{id}`  
 **Method**: `DELETE`  
 **Parameters:** {id} being the users id.  
@@ -240,7 +240,7 @@ Make sure you send an `Content-Type: application/json` header, to make sure the 
 This sections covers all queries regarding devices the user registered with Pasty.  
 Right now this only covers Android devices which are registered for [GCM](https://developer.android.com/google/gcm/index.html) in order to use the clipboard push functionality.
 
-###Registering a new device
+### Registering a new device
 **URI:** `/v2.1/devices/android`  
 **Method**: `POST`  
 **Parameters:** {regId} being the regId the Android device received using the device's local GCM instance (See GCM documentation). Make sure you send an `Content-Type: application/json` header, to make sure the body does not get interpreted the wrong way.  
@@ -253,7 +253,7 @@ Right now this only covers Android devices which are registered for [GCM](https:
 **Possible Error Codes:**  
 ...  
 
-###Listing all registered Android devices
+### Listing all registered Android devices
 **URI:** `/v2.1/devices/android`  
 **Method**: `GET`  
 **Parameters:** none  
@@ -282,7 +282,7 @@ Right now this only covers Android devices which are registered for [GCM](https:
 **Possible Error Codes:**  
 ... 
  
-###Get information for a registered device
+### Get information for a registered device
 **URI:** `/v2.1/devices/android/{regId}`  
 **Method**: `GET`  
 **Parameters:** {regId} being the regId the registered Android device you want information about (See GCM documentation).  
@@ -304,7 +304,7 @@ Right now this only covers Android devices which are registered for [GCM](https:
 **Possible Error Codes:**  
 ...  
 
-###Unregistering a device
+### Unregistering a device
 **URI:** `/v2.1/devices/android/{regId}`  
 **Method**: `DELETE`  
 **Parameters:** {regId} being the regId the registered Android device you want to unregister(See GCM documentation).  
