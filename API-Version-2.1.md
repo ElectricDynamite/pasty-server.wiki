@@ -58,7 +58,7 @@ The following fields are part of the Error Response, which is a JSON object:
 ***
 **Field-Key:** code  
 **Optional:** No  
-**Content:** RestError code as per [restify definition](http://mcavage.me/node-restify/#Error-handling).  
+**Content:** RestError code as per [restify definition](http://restify.com/docs/server-api/#errors).  
 **Content-Type:** String  
 **Description:** Name of the error that occured. This gives the option of overloading HTTP Status Codes.
 ***
